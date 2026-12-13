@@ -46,7 +46,8 @@
     "@deepseek-ai/dsh-web": "0.3.0-rc.1",
     "@deepseek-ai/schemastery": "3.20.0",
     "@types/node": "^24.0.0",
-    "typescript": "^5.9.0"
+    "typescript": "^5.9.0",
+    "@deepseek-ai/dsh-error": "0.3.0-rc.1"
   },
   "dsh": {
     "bundle": {
