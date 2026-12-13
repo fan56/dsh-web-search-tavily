@@ -69,5 +69,8 @@
     "@deepseek-ai/dsh-launch-environment": {
       "optional": true
     }
+  },
+  "engines": {
+    "node": "^24.22.3 || >=26.13.1"
   }
 }
