@@ -1,6 +1,6 @@
 {
   "name": "@aiwayds/dsh-web-search-tavily",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Tavily-backed web search provider for DeepSeek Harness (dsh)",
   "keywords": [
     "dsh",
@@ -32,22 +32,22 @@
     "smoke": "node scripts/smoke-boot.mjs"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.0.2",
-    "@deepseek-ai/schemastery": "^3.18.2",
-    "@deepseek-ai/dsh-web": ">=0.2.0-rc.2",
-    "@deepseek-ai/dsh-credentials": ">=0.2.0-rc.2",
-    "@deepseek-ai/dsh-launch-environment": ">=0.2.0-rc.2"
+    "@deepseek-ai/cordis": "~4.2.0",
+    "@deepseek-ai/schemastery": "^3.20.0",
+    "@deepseek-ai/dsh-web": ">=0.3.0-rc.1 <0.4.0",
+    "@deepseek-ai/dsh-credentials": ">=0.3.0-rc.1 <0.4.0",
+    "@deepseek-ai/dsh-launch-environment": ">=0.3.0-rc.1 <0.4.0"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.1.0",
-    "@deepseek-ai/dsh-credentials": "0.2.2-rc.2",
-    "@deepseek-ai/dsh-error": "0.2.2-rc.2",
-    "@deepseek-ai/dsh-launch-environment": "0.2.2-rc.2",
-    "@deepseek-ai/dsh-llm": "0.2.2-rc.2",
-    "@deepseek-ai/dsh-web": "0.2.2-rc.2",
-    "@deepseek-ai/schemastery": "3.19.0",
+    "@deepseek-ai/cordis": "4.2.0",
+    "@deepseek-ai/dsh-credentials": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-launch-environment": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-llm": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-web": "0.3.0-rc.1",
+    "@deepseek-ai/schemastery": "3.20.0",
     "@types/node": "^24.0.0",
-    "typescript": "^5.9.0"
+    "typescript": "^5.9.0",
+    "@deepseek-ai/dsh-error": "0.3.0-rc.1"
   },
   "dsh": {
     "bundle": {
@@ -70,5 +70,8 @@
     "@deepseek-ai/dsh-launch-environment": {
       "optional": true
     }
+  },
+  "engines": {
+    "node": "^24.22.3 || >=26.13.1"
   }
 }

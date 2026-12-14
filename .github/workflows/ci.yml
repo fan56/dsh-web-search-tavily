@@ -33,7 +33,7 @@ jobs:
     strategy:
       matrix:
         # The shipped engines floor plus current LTS.
-        node-version: [22, 24]
+        node-version: [24.22.3, 26]
     steps:
       - uses: actions/checkout@v4
 
