@@ -2,7 +2,7 @@
 # every pull request.
 #
 # The dsh CLI version is an explicit constant pinned to the supported host
-# closure (0.3.0-rc.1); it is never floated across dist-tags. `latest`/`next`
+# closure (0.3.0-rc.2); it is never floated across dist-tags. `latest`/`next`
 # can move independently of this repo's source line, so a floating install
 # compiles against the wrong closure. scripts/link-dsh-closure.mjs re-points
 # node_modules/@deepseek-ai/* at that install's closure, so
@@ -43,7 +43,7 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Install dsh CLI (pinned closure 0.3.0-rc.1 — no dist-tag float, no fallback)
+      - name: Install dsh CLI (pinned closure 0.3.0-rc.2 — no dist-tag float, no fallback)
         run: |
           # The supported dsh host is an explicit constant, NOT derived from
           # package.json and never floated across dist-tags: dsh `latest`/`next`
@@ -52,7 +52,7 @@ jobs:
           # SUPPORTED must land in the SAME PR that adapts the source to the
           # new host closure (this workflow compiles, tests and boot-smokes
           # against it). Policy (2026-12-12): rolling is retired.
-          SUPPORTED='0.3.0-rc.1'
+          SUPPORTED='0.3.0-rc.2'
           DSH_VERSION="$SUPPORTED"
           # The install goes into a scratch prefix as the publish wave's OWN
           # closure: every @deepseek-ai/* range the resolved version declares
