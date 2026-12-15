@@ -42,6 +42,56 @@ jobs:
 
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      # HOST_CLOSURE_ASSERT (oldfox round 3 / A): pinned rc.2 host closure is a fail-closed release gate.
+      # Same semantics as ci.yml's host install; never floats on dist-tags, never falls back.
+      - name: Install dsh CLI (pinned 0.3.0-rc.2; wave closure, no fallback)
+        shell: bash
+        run: |
+          set -euo pipefail
+          SUPPORTED='0.3.0-rc.2'
+          DSH_DIR="${RUNNER_TEMP:-/tmp}/dsh-cli-install"
+          rm -rf "$DSH_DIR"
+          node - "$SUPPORTED" "$DSH_DIR" <<'NODE'
+          const { execFileSync } = require('node:child_process')
+          const { writeFileSync, mkdirSync } = require('node:fs')
+          const [ver, dir] = process.argv.slice(2)
+          const deps = JSON.parse(execFileSync('npm', ['view', `@deepseek-ai/dsh@${ver}`, 'dependencies', '--json'], { encoding: 'utf8' }))
+          const overrides = {}
+          for (const [name, range] of Object.entries(deps ?? {})) {
+            if (name.startsWith('@deepseek-ai/') && /^[~^]/.test(range)) overrides[name] = range.replace(/^[~^]/, '')
+          }
+          mkdirSync(dir, { recursive: true })
+          writeFileSync(`${dir}/package.json`, JSON.stringify({
+            name: 'dsh-ci-install', private: true,
+            dependencies: { '@deepseek-ai/dsh': ver }, overrides,
+          }, null, 2))
+          NODE
+          (cd "$DSH_DIR" && npm install --no-audit --no-fund >/dev/null)
+          echo "${DSH_DIR}/node_modules/.bin" >> "$GITHUB_PATH"
+          echo "DSH_CLOSURE_DIR=${DSH_DIR}/node_modules/@deepseek-ai" >> "$GITHUB_ENV"
+          export DSH_CLOSURE_DIR="${DSH_DIR}/node_modules/@deepseek-ai"
+          node scripts/link-dsh-closure.mjs
+          node - "$DSH_DIR" <<'NODE'
+          const fs = require('node:fs'), path = require('node:path')
+          const expected = '0.3.0-rc.2'
+          const hostDir = process.argv[2]
+          const hostVer = JSON.parse(fs.readFileSync(path.join(hostDir, 'node_modules/@deepseek-ai/dsh/package.json'), 'utf8')).version
+          if (hostVer !== expected) { console.error(`HOST_VERSION_ASSERT: host ${hostVer} != ${expected}`); process.exit(1) }
+          const scope = path.join(process.cwd(), 'node_modules/@deepseek-ai')
+          let count = 0; const bad = []
+          for (const name of fs.readdirSync(scope)) {
+            if (name !== 'dsh' && !name.startsWith('dsh-')) continue
+            count++
+            const pkg = path.join(scope, name, 'package.json')
+            const v = fs.existsSync(pkg) ? JSON.parse(fs.readFileSync(pkg, 'utf8')).version : '<missing>'
+            if (v !== expected) bad.push(`${name}@${v}`)
+          }
+          const resolved = require(path.join(process.cwd(), 'node_modules/@deepseek-ai/dsh/package.json')).version
+          console.log(`CLOSURE_ASSERT: host=${hostVer} resolved-dsh=${resolved} dsh*=${count} non-rc2=${bad.length}`)
+          if (resolved !== expected || count === 0 || bad.length) { console.error('CLOSURE_ASSERT: FAIL ' + bad.slice(0, 10).join(', ')); process.exit(1) }
+          console.log('HOST_CLOSURE_ASSERT: PASS')
+          NODE
+
 
       - name: Build & Check & Test
         run: npm run build --if-present && npm run check --if-present && npm test
