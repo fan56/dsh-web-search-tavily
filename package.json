@@ -1,7 +1,7 @@
 {
   "name": "@aiwayds/dsh-web-search-tavily",
   "version": "0.7.2",
-  "description": "Tavily-backed web search provider for DeepSeek Harness (dsh)",
+  "description": "Tavily web search for dsh: one REST call per search, no model tokens.",
   "keywords": [
     "dsh",
     "dsh-plugin",
@@ -23,7 +23,8 @@
     "lib",
     "cordis.patch.yml",
     "icon.svg",
-    "locale/*.json"
+    "locale/*.json",
+    "detail"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",

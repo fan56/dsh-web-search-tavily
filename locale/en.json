@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "dsh-web-search-tavily",
-    "description": "Tavily web search provider: serves the harness /web tool through the Tavily search API."
+    "description": "Tavily web search for dsh: one REST call per search, no model tokens.",
+    "detail": "detail/DETAIL.md"
   }
 }

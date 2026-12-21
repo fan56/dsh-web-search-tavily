@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "dsh-web-search-tavily",
-    "description": "基于 Tavily 的网页搜索 provider，通过 Tavily 搜索 API 驱动 /web 工具。"
+    "description": "基于 Tavily 的 dsh 网页搜索：一次搜索一个 REST 请求，不耗模型 token。",
+    "detail": "detail/DETAIL.zh.md"
   }
 }
