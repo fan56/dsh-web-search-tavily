@@ -42,13 +42,13 @@ jobs:
 
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-      # HOST_CLOSURE_ASSERT (oldfox round 3 / A): pinned rc.2 host closure is a fail-closed release gate.
+      # HOST_CLOSURE_ASSERT (oldfox round 3 / A): pinned rc.4 host closure is a fail-closed release gate.
       # Same semantics as ci.yml's host install; never floats on dist-tags, never falls back.
-      - name: Install dsh CLI (pinned 0.3.0-rc.2; wave closure, no fallback)
+      - name: Install dsh CLI (pinned 0.3.0-rc.4; wave closure, no fallback)
         shell: bash
         run: |
           set -euo pipefail
-          SUPPORTED='0.3.0-rc.2'
+          SUPPORTED='0.3.0-rc.4'
           DSH_DIR="${RUNNER_TEMP:-/tmp}/dsh-cli-install"
           rm -rf "$DSH_DIR"
           node - "$SUPPORTED" "$DSH_DIR" <<'NODE'
@@ -73,7 +73,7 @@ jobs:
           node scripts/link-dsh-closure.mjs
           node - "$DSH_DIR" <<'NODE'
           const fs = require('node:fs'), path = require('node:path')
-          const expected = '0.3.0-rc.2'
+          const expected = '0.3.0-rc.4'
           const hostDir = process.argv[2]
           const hostVer = JSON.parse(fs.readFileSync(path.join(hostDir, 'node_modules/@deepseek-ai/dsh/package.json'), 'utf8')).version
           if (hostVer !== expected) { console.error(`HOST_VERSION_ASSERT: host ${hostVer} != ${expected}`); process.exit(1) }
