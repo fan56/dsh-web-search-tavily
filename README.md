@@ -6,7 +6,6 @@
   **Web search for [DeepSeek Harness (dsh)](https://github.com/deepseek-ai/deepseek-harness) through the [Tavily Search API](https://tavily.com) — a plain REST call instead of a full auxiliary model call.**
 
   [![npm version](https://img.shields.io/npm/v/@aiwayds/dsh-web-search-tavily.svg?label=npm)](https://www.npmjs.com/package/@aiwayds/dsh-web-search-tavily)
-  [![license](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/fan56/dsh-web-search-tavily/blob/main/LICENSE)
   [![requires dsh](https://img.shields.io/badge/dsh-%3E%3D0.3.0--rc.1-2A7BFF.svg)](https://github.com/deepseek-ai/deepseek-harness)
 
   [English](README.md) | [简体中文](README.zh.md)
@@ -55,4 +54,4 @@ The pin is what makes multi-provider setups deterministic. When `tavily` is the 
 
 ---
 
-*License: MIT. Author fan56.*
+Licensed under the [Apache 2.0-NC License](./LICENSE) (identifier: LicenseRef-Apache-2.0-NC; NC = No Claude, not Non-Commercial). Source-available, not OSI-approved open source. The license text comes from [try-works/apachenc](https://github.com/try-works/apachenc) with its optional automated-agent notice removed. Copyright 2026 fan56.

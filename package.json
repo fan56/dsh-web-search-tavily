@@ -10,7 +10,7 @@
     "search",
     "tavily"
   ],
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/fan56/dsh-web-search-tavily.git"
@@ -24,7 +24,8 @@
     "cordis.patch.yml",
     "icon.svg",
     "locale/*.json",
-    "detail"
+    "detail",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
